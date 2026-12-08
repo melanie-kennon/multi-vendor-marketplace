@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My orders — MarketPlace{% endblock %}
+{% block content %}
+<h2 class="mb-3">My orders</h2>
+{% if order_list %}
+  {% for entry in order_list %}
+  <div class="card shadow-sm mb-3">
+    <div class="card-header d-flex justify-content-between">
+      <strong>Order #{{ entry.order.id }}</strong>
+      <span>{{ entry.order.created }} &middot; {{ entry.order.status }} &middot; ${{ "%.2f"|format(entry.order.total) }}</span>
+    </div>
+    <ul class="list-group list-group-flush">
+      {% for item in entry.order_items %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ item.product_name }} <span class="text-muted">({{ item.seller_name }})</span> &times; {{ item.qty }}</span>
+        <span>${{ "%.2f"|format(item.price * item.qty) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+{% else %}
+<div class="alert alert-light shadow-sm">No orders yet. <a href="{{ url_for('shop') }}">Browse the shop</a> and place a demo order.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Log in — MarketPlace{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4 shadow-sm">
+      <h2 class="mb-1">Log in to MarketPlace</h2>
+      <p class="text-muted">Multi-vendor marketplace — DEMO. All shops, products and orders are fictional sample data.</p>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" type="email" id="email" name="email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" type="password" id="password" name="password" required>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Log in</button>
+      </form>
+      <hr>
+      <h5>Demo logins</h5>
+      <table class="table table-sm">
+        <tr><th>Admin</th><td>admin@market.com</td><td>admin123</td></tr>
+        <tr><th>Seller</th><td>seller@market.com</td><td>seller123</td></tr>
+        <tr><th>Customer</th><td>demo@market.com</td><td>demo123</td></tr>
+      </table>
+      <p class="text-muted small mb-0">You can browse the shop without logging in. Log in to check out, see your orders, or use the admin and seller pages.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

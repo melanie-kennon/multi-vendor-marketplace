@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Your cart — MarketPlace{% endblock %}
+{% block content %}
+<h2 class="mb-3">Your cart</h2>
+{% if items %}
+<table class="table bg-white shadow-sm rounded">
+  <thead><tr><th>Product</th><th>Seller</th><th>Qty</th><th>Price</th><th>Line total</th><th></th></tr></thead>
+  <tbody>
+    {% for i in items %}
+    <tr>
+      <td>{{ i.product.name }}</td>
+      <td>{{ i.product.seller_name }}</td>
+      <td>{{ i.qty }}</td>
+      <td>${{ "%.2f"|format(i.product.price) }}</td>
+      <td>${{ "%.2f"|format(i.line_total) }}</td>
+      <td>
+        <form method="post" action="{{ url_for('remove_from_cart', product_id=i.product.id) }}">
+          <button class="btn btn-outline-danger btn-sm" type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="4">Total</th><th>${{ "%.2f"|format(total) }}</th><th></th></tr></tfoot>
+</table>
+<a class="btn btn-success" href="{{ url_for('checkout') }}">Go to checkout</a>
+{% else %}
+<div class="alert alert-light shadow-sm">Your cart is empty. <a href="{{ url_for('shop') }}">Browse the shop</a> to add something.</div>
+{% endif %}
+{% endblock %}

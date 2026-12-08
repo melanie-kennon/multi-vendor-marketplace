@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — MarketPlace{% endblock %}
+{% block content %}
+<h2 class="mb-3">Admin Panel</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card p-3 shadow-sm text-center"><h3>{{ total_orders }}</h3><p class="text-muted mb-0">Orders</p></div></div>
+  <div class="col-md-3"><div class="card p-3 shadow-sm text-center"><h3>${{ "%.2f"|format(total_sales) }}</h3><p class="text-muted mb-0">Total sales</p></div></div>
+  <div class="col-md-3"><div class="card p-3 shadow-sm text-center"><h3>{{ total_products }}</h3><p class="text-muted mb-0">Products</p></div></div>
+  <div class="col-md-3"><div class="card p-3 shadow-sm text-center"><h3>{{ total_sellers }}</h3><p class="text-muted mb-0">Sellers</p></div></div>
+</div>
+
+<h4 class="mb-3">Sales per seller</h4>
+<table class="table bg-white shadow-sm rounded mb-4">
+  <thead><tr><th>Seller</th><th>Category</th><th>Products</th><th>Items sold</th><th>Sales</th></tr></thead>
+  <tbody>
+    {% for s in seller_sales %}
+    <tr>
+      <td><a href="{{ url_for('seller_storefront', seller_id=s.id) }}">{{ s.name }}</a></td>
+      <td>{{ s.category }}</td>
+      <td>{{ s.product_count }}</td>
+      <td>{{ s.items_sold }}</td>
+      <td>${{ "%.2f"|format(s.sales) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h4 class="mb-3">All orders</h4>
+<table class="table bg-white shadow-sm rounded">
+  <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>#{{ o.id }}</td>
+      <td>{{ o.customer_name }}</td>
+      <td>{{ o.created }}</td>
+      <td>{{ o.status }}</td>
+      <td>${{ "%.2f"|format(o.total) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

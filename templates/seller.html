@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ seller.name }} — MarketPlace{% endblock %}
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+  <span class="badge badge-cat mb-2">{{ seller.category }}</span>
+  <h1 class="mb-1">{{ seller.name }}</h1>
+  <p class="lead mb-1">{{ seller.description }}</p>
+  <p class="text-muted mb-0">{{ seller.email }} &middot; {{ seller.phone }} &middot; {{ sold }} item{{ 's' if sold != 1 }} sold in demo orders</p>
+</div>
+<a class="btn btn-outline-secondary btn-sm mb-3" href="{{ url_for('shop') }}">&larr; Back to all products</a>
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-md-4">
+    <div class="card product-card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge badge-cat mb-2">{{ p.category }}</span>
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text text-muted small">{{ p.description }}</p>
+        <p class="mb-1 text-muted small">{{ p.stock }} in stock</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <strong class="fs-5">${{ "%.2f"|format(p.price) }}</strong>
+          <form method="post" action="{{ url_for('add_to_cart', product_id=p.id) }}">
+            <button class="btn btn-primary btn-sm" type="submit">Add to cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Shop — MarketPlace{% endblock %}
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="mb-1">MarketPlace</h1>
+  <p class="lead mb-0">Lots of sellers, one shop. Browse every seller's products, add items from different sellers to one cart, and check out once.</p>
+  <p class="text-muted small mb-0">DEMO — all shops, products and orders are fictional. Checkout takes no payment.</p>
+</div>
+
+<h3 class="mb-3">Our sellers</h3>
+<div class="row g-3 mb-5">
+  {% for s in sellers %}
+  <div class="col-md-4">
+    <div class="card seller-card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge badge-cat mb-2">{{ s.category }}</span>
+        <h5 class="card-title">{{ s.name }}</h5>
+        <p class="card-text text-muted small">{{ s.description }}</p>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('seller_storefront', seller_id=s.id) }}">Visit shop</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">All products{% if category %} — {{ category }}{% endif %}</h3>
+  <form method="get" class="d-flex gap-2">
+    <select class="form-select" name="category" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      {% for c in categories %}
+      <option value="{{ c.category }}" {% if c.category == category %}selected{% endif %}>{{ c.category }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-md-4">
+    <div class="card product-card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge badge-cat mb-2">{{ p.category }}</span>
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text text-muted small">{{ p.description }}</p>
+        <p class="mb-1">Sold by <a href="{{ url_for('seller_storefront', seller_id=p.seller_id) }}">{{ p.seller_name }}</a></p>
+        <p class="mb-1 text-muted small">{{ p.stock }} in stock</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <strong class="fs-5">${{ "%.2f"|format(p.price) }}</strong>
+          <form method="post" action="{{ url_for('add_to_cart', product_id=p.id) }}">
+            <input type="hidden" name="next" value="{{ url_for('shop') }}">
+            <button class="btn btn-primary btn-sm" type="submit">Add to cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% if cart_count %}<p class="mt-4"><a class="btn btn-success" href="{{ url_for('cart') }}">View cart ({{ cart_count }} item{{ 's' if cart_count != 1 }})</a></p>{% endif %}
+{% endblock %}
